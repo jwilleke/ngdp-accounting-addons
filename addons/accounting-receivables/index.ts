@@ -44,6 +44,14 @@ interface DatabaseManagerLike {
 
 let unavailable: string | null = 'not registered yet';
 
+/**
+ * The permission decision for the add-on's managers: the decision point's own answer, or a refusal when
+ * ngdpbase has no decision point (nothing is permitted without one).
+ */
+export const decideWith = (pdp: { decide(subject: unknown, request: { action: string }): Promise<Decision> } | null | undefined) =>
+  async (subject: unknown, request: { action: string }): Promise<Decision> =>
+    (pdp ? pdp.decide(subject, request) : { permit: false, applicable: false, reason: 'no_decision_point' });
+
 /** The scheduled invoice run's job id (D-035): its own policy and its paused switch name it. */
 export const ISSUE_JOB = 'accounting-receivables.issue-invoices';
 
@@ -146,7 +154,7 @@ const AccountingReceivablesAddon = {
       },
       pdf: () => engine.getManager<NonNullable<ReturnType<NonNullable<ReceivablesOptions['pdf']>>>>('ExportManager'),
       recordAudit: async (record) => { await host.recordAuditEvent(auditSink, { ...record, result: 'success' } as never); },
-      decide: async (subject, request) => (pdp ? pdp.decide(subject, request) : { permit: false, applicable: false, reason: 'no_decision_point' })
+      decide: decideWith(pdp)
     });
     receivableLines = ledger.registerLineDetails('receivable', receivableValidator({ categories, accountExists: (id) => dues.accountExists(id), invoiceOf: (id) => dues.invoiceOf(id),
       assignedFolioId: (account) => dues.assignedFolioId(account), folioOfAccount: (account, folio) => dues.folioOfAccount(account, folio) }));

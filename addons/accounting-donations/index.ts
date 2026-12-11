@@ -45,6 +45,14 @@ interface DatabaseManagerLike {
 }
 
 let unavailable: string | null = 'not registered yet';
+
+/**
+ * The permission decision for the add-on's managers: the decision point's own answer, or a refusal when
+ * ngdpbase has no decision point (nothing is permitted without one).
+ */
+export const decideWith = (pdp: { decide(subject: unknown, request: { action: string }): Promise<Decision> } | null | undefined) =>
+  async (subject: unknown, request: { action: string }): Promise<Decision> =>
+    (pdp ? pdp.decide(subject, request) : { permit: false, applicable: false, reason: 'no_decision_point' });
 /** What the profile card needs, set by register() (ngdpbase's profile hook, #534, calls the module, not a manager). */
 let profile: { donations: DonationManager; f: PluginFormatters; money(minor: number): string } | null = null;
 
@@ -123,7 +131,7 @@ const AccountingDonationsAddon = {
         organizations: engine.getManager<NonNullable<Contacts['organizations']>>('OrganizationManager')
       }),
       recordAudit: async (record) => { await host.recordAuditEvent(auditSink, { ...record, result: 'success' } as never); },
-      decide: async (subject, request) => (pdp ? pdp.decide(subject, request) : { permit: false, applicable: false, reason: 'no_decision_point' })
+      decide: decideWith(pdp)
     });
     donationLines = ledger.registerLineDetails('donation', donationValidator({ ...settings, pledgeIsOpen: (id) => donations.pledgeIsOpen(id) }));
     ledger.registerSlipNotes(donationSlipNotes(settings));
