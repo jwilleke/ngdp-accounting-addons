@@ -50,7 +50,7 @@ let unavailable: string | null = 'not registered yet';
  */
 export const decideWith = (pdp: { decide(subject: unknown, request: { action: string }): Promise<Decision> } | null | undefined) =>
   async (subject: unknown, request: { action: string }): Promise<Decision> =>
-    (pdp ? pdp.decide(subject, request) : { permit: false, applicable: false, reason: 'no_decision_point' });
+    (pdp ? pdp.decide(subject, request) : { permit: false, applicable: false, reason: 'no_decision_point', policyIds: [] });
 
 /** The scheduled invoice run's job id (D-035): its own policy and its paused switch name it. */
 export const ISSUE_JOB = 'accounting-receivables.issue-invoices';

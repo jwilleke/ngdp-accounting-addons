@@ -52,7 +52,7 @@ let unavailable: string | null = 'not registered yet';
  */
 export const decideWith = (pdp: { decide(subject: unknown, request: { action: string }): Promise<Decision> } | null | undefined) =>
   async (subject: unknown, request: { action: string }): Promise<Decision> =>
-    (pdp ? pdp.decide(subject, request) : { permit: false, applicable: false, reason: 'no_decision_point' });
+    (pdp ? pdp.decide(subject, request) : { permit: false, applicable: false, reason: 'no_decision_point', policyIds: [] });
 /** What the profile card needs, set by register() (ngdpbase's profile hook, #534, calls the module, not a manager). */
 let profile: { donations: DonationManager; f: PluginFormatters; money(minor: number): string } | null = null;
 
