@@ -56,7 +56,6 @@
       "id": "accounting-receivables-treasurer",
       "name": "Treasurer bills the site's charges",
       "description": "The treasurer role issues and voids invoices, reading each unit's billing through the accommodation add-on's permission and the owners it emails through core's identity-read. Recording payments is the accounting add-on's ledger-record.",
-      "priority": 90,
       "effect": "allow",
       "subjects": [
         {
@@ -80,7 +79,6 @@
       "id": "accounting-receivables-executive",
       "name": "The board reads every unit's account",
       "description": "Core's executive role (the board, ngdpbase#2093) reads every unit's account (D-047, D-050): its invoices, payments and balance, its folios, and the balances brought forward, write-offs and liens recorded on them. It issues, voids and records nothing; that stays the treasurer's.",
-      "priority": 90,
       "effect": "allow",
       "subjects": [
         { "type": "role", "value": "executive" }
@@ -96,7 +94,6 @@
       "id": "accounting-receivables-issue-job",
       "name": "The scheduled invoice run issues invoices",
       "description": "A scheduled run of accounting-receivables.issue-invoices acts as the job (ngdpbase #1999): it holds only what issuing the month's invoices needs, reading each unit's billing through the accommodation add-on's permission and the owners it emails through core's identity-read. Run now acts as the admin who clicked.",
-      "priority": 90,
       "effect": "allow",
       "subjects": [
         {

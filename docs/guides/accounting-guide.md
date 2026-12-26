@@ -123,7 +123,6 @@ On a site that keeps its board in a role of its own rather than `executive`: the
     {
       "id": "board-reads-accounting-summary",
       "name": "Board reads the accounting summary",
-      "priority": 80,
       "effect": "allow",
       "subjects": [{ "type": "role", "value": "board" }],
       "resources": [{ "type": "page", "pattern": "*" }],

@@ -108,7 +108,6 @@
       "id": "accounting-treasurer",
       "name": "Treasurer keeps the ledger",
       "description": "The treasurer role holds every accounting permission. Grant ledger-summary-read to other roles in the site's own policy.",
-      "priority": 90,
       "effect": "allow",
       "subjects": [
         { "type": "role", "value": "treasurer" }
@@ -131,7 +130,6 @@
       "id": "accounting-executive",
       "name": "The board reads the books",
       "description": "Core's executive role (the board, ngdpbase#2093) reads everything the ledger keeps, names included, and downloads it as CSV (D-050): fund balances, entries, receipts, deposits and bounced checks. It records nothing; receipts, deposits, corrections and locks stay the treasurer's.",
-      "priority": 90,
       "effect": "allow",
       "subjects": [
         { "type": "role", "value": "executive" }
@@ -149,7 +147,6 @@
       "id": "accounting-self-service",
       "name": "Everyone signed in sees their own receipts",
       "description": "Every signed-in person sees their own money and nothing else (D-037, D-043): receipts they paid, their donations, their billing party's invoices. Granted to vault-owner, the role core gives every account (ngdpbase.user.account-roles), which is how an add-on gives every user a permission (ngdpbase #1539).",
-      "priority": 90,
       "effect": "allow",
       "subjects": [
         { "type": "role", "value": "vault-owner" }
