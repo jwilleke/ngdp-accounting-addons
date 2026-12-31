@@ -11,7 +11,7 @@ jobs:
   markdown-lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # No globs here on purpose. What is linted, and what is ignored, is
       # declared once in .markdownlint-cli2.jsonc — passing them here would put
