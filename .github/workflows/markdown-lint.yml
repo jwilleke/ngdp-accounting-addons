@@ -18,4 +18,4 @@ jobs:
       # a second list in a second file, which is how CHANGELOG.md came to be
       # exempt in CI and linted locally.
       - name: Lint markdown
-        uses: DavidAnson/markdownlint-cli2-action@v19
+        uses: DavidAnson/markdownlint-cli2-action@v25
